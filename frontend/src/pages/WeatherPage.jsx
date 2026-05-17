@@ -44,6 +44,9 @@ const WeatherPage = () => {
     const target = searchCity || city;
     if (!target.trim()) return toast.error('Please enter a city name');
     setLoading(true);
+    setWeather(null);
+    setForecast(null);
+    setAlerts([]);
     try {
       // Pass selected date to both weather and forecast calls
       const dateParam = travelDate || null;
@@ -57,7 +60,8 @@ const WeatherPage = () => {
       setAlerts(alertData.alerts || []);
       if (searchCity) setCity(searchCity);
     } catch (err) {
-      toast.error(err.response?.data?.error || 'City not found. Please try again.');
+      console.error('Weather search error:', err);
+      toast.error(err.response?.data?.error || 'City not found or server error. Please try again.');
     } finally {
       setLoading(false);
     }

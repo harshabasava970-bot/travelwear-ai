@@ -39,12 +39,15 @@ const OutfitPage = () => {
   const fetchWeatherAndRecommend = async () => {
     if (!city.trim()) return toast.error('Please enter a city name');
     setLoading(true);
+    setWeather(null);
+    setRecommendation(null);
     try {
       const weatherData = await fetchCurrentWeather(city, travelDate || null);
       setWeather(weatherData);
       await fetchRecommendation(weatherData);
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Failed to fetch weather');
+      console.error('Outfit fetch error:', err);
+      toast.error(err.response?.data?.error || 'Failed to fetch weather. Please try again.');
       setLoading(false);
     }
   };

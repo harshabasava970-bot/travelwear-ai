@@ -5,9 +5,14 @@
 
 import axios from 'axios';
 
+// In production (Vercel), use the Render backend URL
+// In development, use the local proxy
+const BASE_URL = import.meta.env.VITE_API_URL || 
+  (import.meta.env.PROD ? 'https://travelwear-ai.onrender.com/api' : '/api');
+
 const api = axios.create({
-  baseURL: '/api',
-  timeout: 15000,
+  baseURL: BASE_URL,
+  timeout: 30000,
   headers: { 'Content-Type': 'application/json' },
 });
 

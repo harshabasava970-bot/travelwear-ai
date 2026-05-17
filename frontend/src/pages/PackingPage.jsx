@@ -58,12 +58,14 @@ const PackingPage = () => {
   const fetchAndGenerate = async () => {
     if (!city.trim()) return toast.error('Please enter a city name');
     setLoading(true);
+    setPackingList(null);
     try {
       const weatherData = await fetchCurrentWeather(city, departureDate || null);
       setWeather(weatherData);
       await generateList(weatherData);
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Failed to fetch weather');
+      console.error('Packing fetch error:', err);
+      toast.error(err.response?.data?.error || 'Failed to fetch weather. Please try again.');
       setLoading(false);
     }
   };
